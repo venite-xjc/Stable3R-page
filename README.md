@@ -82,7 +82,8 @@ The over-50K-frame phrasing is author-supplied positioning, not an additional
 benchmark claim measured by this website. The disclosure uses native HTML and
 does not add JavaScript, animation or an external runtime dependency.
 
-The page contains Abstract, Analysis, Method, 3D comparison, Results and Citation.
+The page contains Abstract, Analysis, Method, 3D comparison, Results, Citation,
+and More from our group.
 Both cropped method videos play silently and loop using native browser controls.
 The Abstract is always visible, and the footer only credits the GLD layout.
 Experiment data and original renderer identities are recorded in
@@ -91,3 +92,14 @@ rotation direction fixes and also checks video hashes, relative paths and metada
 
 All assets are served from this repository. `gld/` is kept synchronized with the
 root; `pvsm/` remains a separate earlier alternative and is not the homepage.
+
+## Other group work
+
+The final horizontal gallery links GS-Voxel to its arXiv abstract page and
+ABot-Recon, ABot-Earth 0.5, and Sat3DGen to their official project pages.
+The four local WebP covers show the complete first page of the original arXiv
+PDFs; their source URLs and SHA-256 identities are in
+`assets/group-work/manifest.json`. The PDFs themselves are not shipped.
+Desktop shows all four cards in one row. Narrow screens retain a horizontal
+strip with native scrolling, previous/next buttons, and keyboard support.
+There is no automatic carousel, motion loop, or third-party runtime dependency.

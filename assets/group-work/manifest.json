@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-30",
+  "cover_source": "Full first page of each original arXiv PDF; no cropping or synthesized content",
+  "works": [
+    {
+      "id": "gs-voxel",
+      "name": "GS-Voxel",
+      "title": "GS-Voxel: Fitting-Free Structured Latents for Large-Scale 3DGS Generation",
+      "arxiv_id": "2608.17988",
+      "href": "https://arxiv.org/abs/2608.17988",
+      "destination": "arXiv",
+      "source_page_size_points": [
+        612.0,
+        792.0
+      ],
+      "cover": "gs-voxel.webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 80586,
+      "cover_sha256": "75ac1ce60a99241a9f0e0e6bf98621d1c03befdf5de152583369b83e939d5e41",
+      "pdf_sha256": "7457ffea9300c9fd5cd4b350dd665f9c6f1fc8c7c128c9e4ca4ba0e8559d7a5e",
+      "pdf_url": "https://arxiv.org/pdf/2608.17988",
+      "source_page": 1
+    },
+    {
+      "id": "abot-recon",
+      "name": "ABot-Recon",
+      "title": "Revisiting Local Context for Long-Horizon Streaming 3D Reconstruction",
+      "arxiv_id": "2608.27529",
+      "href": "https://amap-cvlab.github.io/ABot-Recon-html/",
+      "destination": "Project page",
+      "source_page_size_points": [
+        595.276,
+        841.89
+      ],
+      "cover": "abot-recon.webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 61456,
+      "cover_sha256": "4ee4a30d07d6f9c6d9ce454aef202cf9377ae2956d5e523052fab2cbd46c3e0b",
+      "pdf_sha256": "577d1777fd45658a873a87b51a49aaa8088f398e4b1b9590da9795ae91becefd",
+      "pdf_url": "https://arxiv.org/pdf/2608.27529",
+      "source_page": 1
+    },
+    {
+      "id": "abot-earth-05",
+      "name": "ABot-Earth 0.5",
+      "title": "ABot-Earth 0.5: Generative 3D Earth Model",
+      "arxiv_id": "2606.09967",
+      "href": "https://abot-earth.amap.com/",
+      "destination": "Project page",
+      "source_page_size_points": [
+        612.0,
+        792.0
+      ],
+      "cover": "abot-earth-05.webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 58596,
+      "cover_sha256": "daef0db647695c608a16946ec4ce10c723746fb793102f02b25f92efb0cc6a32",
+      "pdf_sha256": "b84d9f5ad231e381893d327a334536ad7637f41a53d84e0a0757783ef602c60e",
+      "pdf_url": "https://arxiv.org/pdf/2606.09967",
+      "source_page": 1
+    },
+    {
+      "id": "sat3dgen",
+      "name": "Sat3DGen",
+      "title": "Sat3DGen: Comprehensive Street-Level 3D Scene Generation from Single Satellite Image",
+      "arxiv_id": "2605.14984",
+      "href": "https://qianmingduowan.github.io/Sat3DGen_project_page/",
+      "destination": "Project page",
+      "source_page_size_points": [
+        612.0,
+        792.0
+      ],
+      "cover": "sat3dgen.webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 81824,
+      "cover_sha256": "fbabf457c6985db5c8caf7d0564ee38ef6f849b1f4da092846cfceeacecbdac8",
+      "pdf_sha256": "8a060af1a18afc59810d9718e34fd3f116a993d5af0e2adf12137eeafc12577f",
+      "pdf_url": "https://arxiv.org/pdf/2605.14984",
+      "source_page": 1
+    }
+  ]
+}

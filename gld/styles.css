@@ -261,7 +261,33 @@ pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; fon
   .footer-row { align-items: flex-start; flex-direction: column; gap: 10px; }
   .citation-box { padding: 19px 15px; }
 }
+.group-work-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.group-work-controls { display: flex; flex: none; gap: 8px; }
+.group-work-controls button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--accent-dark); background: #fff; }
+.group-work-controls button:hover:not(:disabled) { background: var(--soft); border-color: #cfb99e; }
+.group-work-controls button:disabled { opacity: .3; cursor: default; }
+.group-work-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.group-work-gallery { display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #c9b6a1 #f5f3f0; list-style: none; padding: 4px 0 16px; margin: 0; }
+.group-work-card { flex: 0 0 calc((100% - 60px) / 4); min-width: 0; scroll-snap-align: start; }
+.group-work-link { display: block; color: var(--ink); text-decoration: none; }
+.group-work-cover { display: grid; place-items: center; aspect-ratio: 3 / 4; padding: 8px; background: #f5f3f0; border: 1px solid var(--line); border-radius: 7px; }
+.group-work-cover img { width: 100%; height: 100%; min-height: 0; object-fit: contain; box-shadow: 0 2px 8px #29201512; }
+.group-work-link h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 17px; font-size: 18px; line-height: 1.4; font-weight: 650; letter-spacing: -.3px; }
+.group-work-link h3 span { flex: none; color: var(--accent-dark); font-size: 17px; font-weight: 400; }
+.group-work-link p { margin-top: 7px; font-size: 14px; line-height: 1.6; color: #666; }
+.group-work-link:hover h3 { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .group-work-card { flex-basis: 220px; }
+}
+@media (max-width: 580px) {
+  .group-work-heading { gap: 16px; }
+  .group-work-controls { gap: 6px; }
+  .group-work-controls button { width: 36px; height: 36px; }
+  .group-work-card { flex-basis: min(76vw, 260px); }
+}
 @media print {
+  .group-work-controls { display: none; }
+  .group-work-gallery { overflow: visible; }
   .sidebar, .hero-links, .cloud-section, #copy-citation { display: none; }
   .document { margin: 0; }
   .shell { width: 100%; }

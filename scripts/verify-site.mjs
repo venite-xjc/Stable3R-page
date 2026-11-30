@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {verifyCloudAssets} from './verify-clouds.mjs';
 import {verifyCloudControls, restoreOriginalControls} from './verify-cloud-controls.mjs';
+import {verifyGroupWorkController} from './verify-group-work.mjs';
 
 const root = resolve(process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..'));
 const identities = JSON.parse(readFileSync(new URL('./content-identities.json', import.meta.url), 'utf8'));
@@ -18,7 +19,7 @@ const clouds = json('assets/clouds/manifest.json');
 const cloudControls = verifyCloudControls(read('clouds.js'));
 assert(existsSync(join(root, '.nojekyll')));
 assert.equal((html.match(/<h1>/g) || []).length, 1);
-assert.equal((html.match(/<img\b/g) || []).length, 5);
+assert.equal((html.match(/<img\b/g) || []).length, 9);
 assert.equal((html.match(/<canvas\b/g) || []).length, 3);
 assert.equal((html.match(/<video\b/g) || []).length, 2);
 assert(!/<iframe\b/.test(html));
@@ -80,9 +81,26 @@ assert(!html.includes('class="cloud-protocol"') && !html.includes('result-detail
 assert(html.includes('id="cloud-sampling-note" hidden'));
 assert(html.includes('id="reconstruction-source"') && html.includes('id="reconstruction-note"'));
 const headings = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);
-assert.deepEqual(headings, ['Abstract','Analysis','Method','3D comparison','Results','Citation']);
-const nav = [...html.matchAll(/<a href="#(abstract|analysis|method|clouds|results|citation)"(?: aria-current="location")?>/g)].map(match => match[1]);
-assert.deepEqual(nav, ['abstract','analysis','method','clouds','results','citation']);
+assert.deepEqual(headings, ['Abstract','Analysis','Method','3D comparison','Results','Citation','More from our group']);
+const nav = [...html.matchAll(/<a href="#(abstract|analysis|method|clouds|results|citation|group-work)"(?: aria-current="location")?>/g)].map(match => match[1]);
+assert.deepEqual(nav, ['abstract','analysis','method','clouds','results','citation','group-work']);
+const groupWork = json('assets/group-work/manifest.json');
+assert.deepEqual(groupWork.works.map(work => work.name), ['GS-Voxel','ABot-Recon','ABot-Earth 0.5','Sat3DGen']);
+const gallery = html.match(/<section\b[^>]*id="group-work"[^>]*>([\s\S]*?)<\/section>/)[1];
+assert(html.indexOf('id="group-work"') > html.indexOf('id="citation"'));
+assert.equal((gallery.match(/class="group-work-card"/g)||[]).length, 4);
+const galleryDestinations = ['https://arxiv.org/abs/2608.17988','https://amap-cvlab.github.io/ABot-Recon-html/','https://abot-earth.amap.com/','https://qianmingduowan.github.io/Sat3DGen_project_page/'];
+for (const [index,work] of groupWork.works.entries()) {
+  assert.equal(work.href,galleryDestinations[index]);
+  assert(gallery.includes(`href="${work.href}" target="_blank" rel="noopener"`));
+  assert(gallery.includes(`src="assets/group-work/${work.cover}"`));
+  assert.equal(sha(join(root,`assets/group-work/${work.cover}`)),work.cover_sha256);
+  assert.equal(work.source_page,1);
+  assert.equal(work.width,600); assert.equal(work.height,800);
+}
+assert(groupWork.works.reduce((bytes,work)=>bytes+work.bytes,0)<400000,'Keep paper covers lightweight');
+assert(/\.group-work-gallery\s*\{[^}]*overflow-x:\s*auto;/.test(read('styles.css')));
+const galleryControls = verifyGroupWorkController(read('group-work.js'));
 assert(html.includes('Jincheng Xiong</a><sup>1,2,*</sup>'));
 assert(html.includes('Jiarong Han<sup>2,*</sup>'));
 assert(html.includes('Equal contribution'));
@@ -183,4 +201,4 @@ function inspect(dir) {
 inspect(root);
 assert.equal(sharedFiles, Object.keys(identities.files).length, 'Missing original experiment content');
 assert(/\.method-video video\s*\{[^}]*border:\s*0;[^}]*border-radius:\s*0;/.test(read('styles.css')));
-console.log(JSON.stringify({status:'PASS',numericValues:333,paperFigures:5,pointCloudScenes:6,methodVideos:2,sections:headings,frozenFilesVerified:sharedFiles,cloudControls,videoAutoplayMutedLoop:true,videoBorder:false,externalRuntimeDependencies:0,standaloneRelativeAssets:true}));
+console.log(JSON.stringify({status:'PASS',numericValues:333,paperFigures:5,pointCloudScenes:6,methodVideos:2,sections:headings,frozenFilesVerified:sharedFiles,cloudControls,galleryPapers:4,galleryControls,videoAutoplayMutedLoop:true,videoBorder:false,externalRuntimeDependencies:0,standaloneRelativeAssets:true}));

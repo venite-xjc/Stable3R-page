@@ -102,7 +102,7 @@ assert(groupWork.works.reduce((bytes,work)=>bytes+work.bytes,0)<400000,'Keep pap
 assert(/\.group-work-gallery\s*\{[^}]*overflow-x:\s*auto;/.test(read('styles.css')));
 const galleryControls = verifyGroupWorkController(read('group-work.js'));
 assert(html.includes('Jincheng Xiong</a><sup>1,2,*</sup>'));
-assert(html.includes('Jiarong Han<sup>2,*</sup>'));
+assert(html.includes('<a href="https://runnerhdh.github.io/" target="_blank" rel="noopener">Jiarong Han</a><sup>2,*</sup>'));
 assert(html.includes('Equal contribution'));
 assert(html.includes('AMAP, Alibaba') && !html.includes('AMAP CVLab'));
 assert(html.indexOf('id="analysis"') < html.indexOf('assets/paper/probe.webp'));

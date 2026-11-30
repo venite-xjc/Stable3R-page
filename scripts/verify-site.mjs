@@ -103,6 +103,7 @@ assert(/\.group-work-gallery\s*\{[^}]*overflow-x:\s*auto;/.test(read('styles.css
 const galleryControls = verifyGroupWorkController(read('group-work.js'));
 assert(html.includes('Jincheng Xiong</a><sup>1,2,*</sup>'));
 assert(html.includes('<a href="https://runnerhdh.github.io/" target="_blank" rel="noopener">Jiarong Han</a><sup>2,*</sup>'));
+assert(html.includes('<a href="https://scholar.google.com/citations?user=ecj7OQwAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Hang Zhang</a><sup>2</sup>'));
 assert(html.includes('<a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=JGi4S0EAAAAJ" target="_blank" rel="noopener">Mu Xu</a><sup>2</sup>'));
 assert(html.includes('Equal contribution'));
 assert(html.includes('AMAP, Alibaba') && !html.includes('AMAP CVLab'));

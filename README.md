@@ -5,8 +5,8 @@ Static project website for **Stable3R: Streaming 3D Reconstruction with Stable G
 Website: https://venite-xjc.github.io/Stable3R-page/
 
 The GLD-inspired edition is now the main homepage (2026-11-23), replacing the
-previous root layout. `/gld/` remains a compatible alias containing the same page;
-both declare the root URL as canonical. The old homepage is recoverable from Git
+previous root layout. The duplicate `/gld/` version has been removed;
+the root URL remains canonical. The old homepage is recoverable from Git
 at `d8c6e24`. There is no redirect to, or link back to, the old root layout.
 
 ## GitHub Pages
@@ -24,7 +24,6 @@ node --check app.js
 node --check clouds.js
 node --check presentation.js
 node scripts/verify-site.mjs
-node scripts/verify-site.mjs gld
 ```
 
 ## Paper masthead
@@ -90,8 +89,8 @@ Experiment data and original renderer identities are recorded in
 `scripts/content-identities.json`; the verifier permits only the six documented
 rotation direction fixes and also checks video hashes, relative paths and metadata hooks.
 
-All assets are served from this repository. `gld/` is kept synchronized with the
-root; `pvsm/` remains a separate earlier alternative and is not the homepage.
+All assets are served from this repository. `pvsm/` remains a separate earlier
+alternative and is not the homepage.
 
 ## Other group work
 

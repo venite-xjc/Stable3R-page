@@ -81,7 +81,7 @@ assert(!html.includes('class="cloud-protocol"') && !html.includes('result-detail
 assert(html.includes('id="cloud-sampling-note" hidden'));
 assert(html.includes('id="reconstruction-source"') && html.includes('id="reconstruction-note"'));
 const headings = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);
-assert.deepEqual(headings, ['Abstract','Analysis','Method','3D comparison','Results','Citation','More from our group']);
+assert.deepEqual(headings, ['Abstract','Analysis','Method','3D comparison','Results','Citation','More from our team']);
 const nav = [...html.matchAll(/<a href="#(abstract|analysis|method|clouds|results|citation|group-work)"(?: aria-current="location")?>/g)].map(match => match[1]);
 assert.deepEqual(nav, ['abstract','analysis','method','clouds','results','citation','group-work']);
 const groupWork = json('assets/group-work/manifest.json');

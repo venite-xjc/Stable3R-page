@@ -109,7 +109,13 @@ assert(html.includes('Equal contribution'));
 assert(html.includes('AMAP, Alibaba') && !html.includes('AMAP CVLab'));
 assert(html.indexOf('id="analysis"') < html.indexOf('assets/paper/probe.webp'));
 assert(html.indexOf('assets/paper/probe.webp') < html.indexOf('id="method"'));
-assert.equal((html.match(/class="resource-button" type="button" disabled/g) || []).length, 3);
+const resourceLinks = [...html.matchAll(/<a class="resource-button" href="([^"]+)" target="_blank" rel="noopener"[^>]*>([\s\S]*?)<\/a>/g)];
+assert.deepEqual(resourceLinks.map(match => [match[1], match[2].match(/<span>([^<]+)<\/span>/)[1]]), [
+  ['https://www.alphaxiv.org/abs/2612.stable3r', 'alphaXiv'],
+  ['https://github.com/venite-xjc/Stable3R', 'Code'],
+  ['https://huggingface.co/venite/Stable3R', 'Hugging Face'],
+]);
+assert(!html.includes('Link coming soon') && !html.includes('Resource destinations are intentionally unset'));
 assert(html.includes('Ming Qian</a><sup>2,†</sup>'));
 assert(html.includes('NeurIPS 2026'));
 assert(html.includes('class="venue" href="https://neurips.cc/virtual/2026/loc/sydney/poster/154907"'));

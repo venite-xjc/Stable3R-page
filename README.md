@@ -2,7 +2,10 @@
 
 Static project website for **Stable3R: Streaming 3D Reconstruction with Stable Geometric References**.
 
-Website: https://venite-xjc.github.io/Stable3R-page/
+[Website](https://venite-xjc.github.io/Stable3R-page/) ·
+[Paper (alphaXiv)](https://www.alphaxiv.org/abs/2612.stable3r) ·
+[Code](https://github.com/venite-xjc/Stable3R) ·
+[Weights (Hugging Face)](https://huggingface.co/venite/Stable3R)
 
 The GLD-inspired edition is now the main homepage (2026-11-23), replacing the
 previous root layout. The duplicate `/gld/` version has been removed;
@@ -30,10 +33,9 @@ node scripts/verify-site.mjs
 
 The header lists the five authors in the order shown on https://venite-xjc.github.io/,
 with affiliations and the corresponding-author mark supplied by the authors.
-Verified personal links are provided for Jincheng Xiong and Ming Qian; Hang Zhang
-links to the OpenReview profile referenced by that homepage. No unconfirmed
-same-name profiles are linked. Resource buttons are intentionally disabled until
-their destinations are provided. Their embedded icons are credited in
+Personal homepage or Google Scholar links are provided for all five authors.
+The resource buttons link to the paper on alphaXiv, the GitHub code repository,
+and the Hugging Face weights. Their embedded icons are credited in
 `assets/icons/SOURCES.txt`. The Abstract is visible without interaction.
 
 ## Publication corrections (2026-10-28)

@@ -3,7 +3,7 @@
 Static project website for **Stable3R: Streaming 3D Reconstruction with Stable Geometric References**.
 
 [Website](https://venite-xjc.github.io/Stable3R-page/) ·
-[Paper (alphaXiv)](https://www.alphaxiv.org/abs/2612.stable3r) ·
+[Paper (arXiv)](https://arxiv.org/abs/2611.41722) ·
 [Code](https://github.com/venite-xjc/Stable3R) ·
 [Weights (Hugging Face)](https://huggingface.co/venite/Stable3R)
 
@@ -34,7 +34,7 @@ node scripts/verify-site.mjs
 The header lists the five authors in the order shown on https://venite-xjc.github.io/,
 with affiliations and the corresponding-author mark supplied by the authors.
 Personal homepage or Google Scholar links are provided for all five authors.
-The resource buttons link to the paper on alphaXiv, the GitHub code repository,
+The resource buttons link to the paper on arXiv, the GitHub code repository,
 and the Hugging Face weights. Their embedded icons are credited in
 `assets/icons/SOURCES.txt`. The Abstract is visible without interaction.
 

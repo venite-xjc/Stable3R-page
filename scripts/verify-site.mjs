@@ -111,7 +111,7 @@ assert(html.indexOf('id="analysis"') < html.indexOf('assets/paper/probe.webp'));
 assert(html.indexOf('assets/paper/probe.webp') < html.indexOf('id="method"'));
 const resourceLinks = [...html.matchAll(/<a class="resource-button" href="([^"]+)" target="_blank" rel="noopener"[^>]*>([\s\S]*?)<\/a>/g)];
 assert.deepEqual(resourceLinks.map(match => [match[1], match[2].match(/<span>([^<]+)<\/span>/)[1]]), [
-  ['https://www.alphaxiv.org/abs/2612.stable3r', 'alphaXiv'],
+  ['https://arxiv.org/abs/2611.41722', 'arXiv'],
   ['https://github.com/venite-xjc/Stable3R', 'Code'],
   ['https://huggingface.co/venite/Stable3R', 'Hugging Face'],
 ]);

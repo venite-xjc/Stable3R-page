@@ -101,8 +101,8 @@ for (const [index,work] of groupWork.works.entries()) {
 assert(groupWork.works.reduce((bytes,work)=>bytes+work.bytes,0)<400000,'Keep paper covers lightweight');
 assert(/\.group-work-gallery\s*\{[^}]*overflow-x:\s*auto;/.test(read('styles.css')));
 const galleryControls = verifyGroupWorkController(read('group-work.js'));
-assert(html.includes('Jincheng Xiong</a><sup>1,2,*</sup>'));
-assert(html.includes('<a href="https://runnerhdh.github.io/" target="_blank" rel="noopener">Jiarong Han</a><sup>2,*</sup>'));
+assert(html.includes('Jincheng Xiong</a><sup>1,2*</sup>'));
+assert(html.includes('<a href="https://runnerhdh.github.io/" target="_blank" rel="noopener">Jiarong Han</a><sup>2*</sup>'));
 assert(html.includes('<a href="https://scholar.google.com/citations?user=ecj7OQwAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Hang Zhang</a><sup>2</sup>'));
 assert(html.includes('<a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=JGi4S0EAAAAJ" target="_blank" rel="noopener">Mu Xu</a><sup>2</sup>'));
 assert(html.includes('Equal contribution'));
@@ -116,7 +116,7 @@ assert.deepEqual(resourceLinks.map(match => [match[1], match[2].match(/<span>([^
   ['https://huggingface.co/venite/Stable3R', 'Hugging Face'],
 ]);
 assert(!html.includes('Link coming soon') && !html.includes('Resource destinations are intentionally unset'));
-assert(html.includes('Ming Qian</a><sup>2,†</sup>'));
+assert(html.includes('Ming Qian</a><sup>2†</sup>'));
 assert(html.includes('NeurIPS 2026'));
 assert(html.includes('class="venue" href="https://neurips.cc/virtual/2026/loc/sydney/poster/154907"'));
 assert(!html.includes('href="assets/favicon.svg"'), 'Legacy blue S favicon must not be displayed');
